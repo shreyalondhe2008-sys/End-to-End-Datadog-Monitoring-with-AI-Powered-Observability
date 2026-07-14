@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datadog Monitoring Portal - Login</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#111412;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:#fff;
+}
+
+.container{
+    width:900px;
+    max-width:95%;
+    background:#1a1f1d;
+    display:flex;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,0,0,.5);
+}
+
+.left{
+    width:45%;
+    background:#4CAF50;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+    text-align:center;
+}
+
+.left h1{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.left p{
+    font-size:18px;
+    line-height:30px;
+}
+
+.right{
+    width:55%;
+    padding:45px;
+}
+
+.right h2{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.right p{
+    text-align:center;
+    color:#ccc;
+    margin-bottom:25px;
+}
+
+label{
+    display:block;
+    margin:15px 0 8px;
+}
+
+input[type=email],
+input[type=password]{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#111412;
+    color:white;
+    font-size:15px;
+}
+
+input:focus{
+    outline:2px solid #4CAF50;
+}
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:20px 0;
+}
+
+.options label{
+    margin:0;
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+
+.options a{
+    color:#4CAF50;
+    text-decoration:none;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#4CAF50;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#43a047;
+}
+
+#message{
+    margin-top:20px;
+    text-align:center;
+    font-weight:bold;
+    color:#4CAF50;
+}
+
+.footer{
+    margin-top:25px;
+    text-align:center;
+    color:#888;
+    font-size:13px;
+}
+
+@media(max-width:768px){
+
+.container{
+    flex-direction:column;
+}
+
+.left,.right{
+    width:100%;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+<h1>Datadog</h1>
+<p>
+End-to-End Monitoring<br>
+AI Powered Observability Platform
+</p>
+</div>
+
+<div class="right">
+
+<h2>Portal Login</h2>
+<p>Engineering Team Access</p>
+
+<form id="loginForm">
+
+<label>Email</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter your password" required>
+
+<div class="options">
+<label>
+<input type="checkbox">
+Remember Me
+</label>
+
+<a href="#">Forgot Password?</a>
+</div>
+
+<button type="submit">Login</button>
+
+<div id="message"></div>
+
+</form>
+
+<div class="footer">
+© 2025 Datadog Monitoring Portal
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let message = document.getElementById("message");
+
+    if(email === "" || password === ""){
+        message.style.color = "red";
+        message.innerHTML = "Please enter Email and Password.";
+        return;
+    }
+
+    message.style.color = "#4CAF50";
+    message.innerHTML = "✔ Login Successful! Welcome to Datadog Portal.";
+
+    // Redirect to Infrastructure Dashboard
+    setTimeout(function () {
+        window.location.href = "infrastructure.html";
+    }, 1000);
+
+});
+
+</script>
+
+</body>
+</html>

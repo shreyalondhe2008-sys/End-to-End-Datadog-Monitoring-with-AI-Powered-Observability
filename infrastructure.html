@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infrastructure Metrics - Datadog Observability</title>
+
+    <link rel="stylesheet" href="css/main.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="logo">Datadog Observability</div>
+
+        <nav>
+            <a href="index.html">Login</a>
+            <a href="infrastructure.html" class="active">Infrastructure</a>
+            <a href="Application.html">Application</a>
+            <a href="security.html">Security</a>
+            <a href="alerts.html">AI Watchdog</a>
+            <a href="history.html">History</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <h1>Infrastructure Metrics Dashboard</h1>
+
+        <!-- Host Selector -->
+        <div class="card filter-section">
+            <label for="host-select">Select Host:</label>
+
+            <select id="host-select">
+                <option value="all">All Hosts</option>
+                <option value="web-server-01">Web Server 01</option>
+                <option value="db-server-01">Database Server 01</option>
+                <option value="app-server-01">Application Server 01</option>
+            </select>
+        </div>
+
+        <!-- Metrics -->
+        <div class="metrics-grid">
+
+            <div class="card metric-card">
+                <h3>CPU Usage (%)</h3>
+                <div class="chart-container">
+                    <canvas id="cpuChart"></canvas>
+                </div>
+                <div class="metric-value" id="cpu-value">--%</div>
+            </div>
+
+            <div class="card metric-card">
+                <h3>Memory Usage (%)</h3>
+                <div class="chart-container">
+                    <canvas id="memoryChart"></canvas>
+                </div>
+                <div class="metric-value" id="memory-value">--%</div>
+            </div>
+
+            <div class="card metric-card">
+                <h3>Disk I/O (MB/s)</h3>
+                <div class="chart-container">
+                    <canvas id="diskChart"></canvas>
+                </div>
+                <div class="metric-value" id="disk-value">-- MB/s</div>
+            </div>
+
+            <div class="card metric-card">
+                <h3>Network Traffic (Mbps)</h3>
+                <div class="chart-container">
+                    <canvas id="networkChart"></canvas>
+                </div>
+                <div class="metric-value" id="network-value">-- Mbps</div>
+            </div>
+
+        </div>
+
+        <!-- Hosts Table -->
+        <div class="card table-section">
+
+            <h3>Monitored Hosts Status</h3>
+
+            <table class="hosts-table">
+
+                <thead>
+                    <tr>
+                        <th>Host Name</th>
+                        <th>Status</th>
+                        <th>CPU</th>
+                        <th>Memory</th>
+                        <th>Last Updated</th>
+                    </tr>
+                </thead>
+
+                <tbody id="hosts-tbody">
+                    <!-- Filled by JavaScript -->
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div style="text-align:center; margin:30px;">
+
+            <button onclick="window.location.href='index.html'"
+                    style="padding:10px 25px; margin-right:10px;">
+                ← Previous
+            </button>
+
+            <button onclick="window.location.href='Application.html'"
+                    style="padding:10px 25px;">
+                Next →
+            </button>
+
+        </div>
+
+    </main>
+
+    <script src="js/infra_charts.js"></script>
+
+</body>
+</html>

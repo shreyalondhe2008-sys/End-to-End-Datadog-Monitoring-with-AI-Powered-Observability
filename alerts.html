@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Watchdog & Anomaly Alerts</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#111412;
+            color:white;
+        }
+
+        header{
+            background:#1a1f1d;
+            padding:18px 40px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        header h2{
+            color:#4CAF50;
+            margin-bottom:12px;
+        }
+
+        nav{
+            display:flex;
+            flex-wrap:wrap;
+            gap:20px;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+            transition:.3s;
+        }
+
+        nav a:hover{
+            color:#4CAF50;
+        }
+
+        .container{
+            width:80%;
+            max-width:900px;
+            margin:40px auto;
+            background:#1a1f1d;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 15px rgba(0,0,0,.5);
+        }
+
+        h2{
+            color:#4CAF50;
+            margin-bottom:25px;
+            text-align:center;
+        }
+
+        h3{
+            color:#4CAF50;
+            margin-top:30px;
+            margin-bottom:15px;
+        }
+
+        label{
+            display:block;
+            margin:18px 0;
+            font-size:17px;
+        }
+
+        input[type="checkbox"]{
+            margin-left:10px;
+            transform:scale(1.2);
+            accent-color:#4CAF50;
+        }
+
+        select{
+            margin-left:15px;
+            padding:10px;
+            background:#111412;
+            color:white;
+            border:1px solid #4CAF50;
+            border-radius:10px;
+            outline:none;
+        }
+
+        button{
+            background:#4CAF50;
+            color:white;
+            border:none;
+            padding:12px 28px;
+            border-radius:10px;
+            font-size:16px;
+            cursor:pointer;
+            transition:.3s;
+            margin-top:15px;
+        }
+
+        button:hover{
+            background:#43a047;
+            transform:scale(1.03);
+        }
+
+        ul{
+            margin-top:15px;
+            padding-left:25px;
+        }
+
+        li{
+            margin-bottom:10px;
+            color:white;
+        }
+
+        .buttons{
+            display:flex;
+            justify-content:space-between;
+            margin-top:35px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h2>Datadog Observability</h2>
+
+    <nav>
+        <a href="index.html">Login</a>
+        <a href="infrastructure.html">Infrastructure</a>
+        <a href="Application.html">Application</a>
+        <a href="security.html">Security</a>
+        <a href="alerts.html">AI Watchdog</a>
+        <a href="history.html">History</a>
+    </nav>
+
+</header>
+
+<div class="container">
+
+    <h2>AI Watchdog & Anomaly Alerts</h2>
+
+    <label>
+        Enable AI Monitoring
+        <input type="checkbox" id="enableAI">
+    </label>
+
+    <label>
+        Anomaly Sensitivity
+        <select id="sensitivity">
+            <option>Low</option>
+            <option selected>Medium</option>
+            <option>High</option>
+        </select>
+    </label>
+
+    <button onclick="saveSettings()">Save Configuration</button>
+
+    <h3>Detected Alerts</h3>
+
+    <ul id="alertList">
+        <!-- Alerts will appear here -->
+    </ul>
+
+    <div class="buttons">
+
+        <button onclick="location.href='security.html'">
+            ← Previous
+        </button>
+
+        <button onclick="location.href='history.html'">
+            Next →
+        </button>
+
+    </div>
+
+</div>
+
+<script src="js/ai_watchdog.js"></script>
+
+</body>
+</html>

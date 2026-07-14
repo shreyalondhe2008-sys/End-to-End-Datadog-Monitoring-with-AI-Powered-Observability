@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Performance Monitoring</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#111412;
+    color:white;
+}
+
+/* Header */
+
+header{
+    background:#1a1f1d;
+    padding:20px 40px;
+    box-shadow:0 2px 10px rgba(0,0,0,.5);
+}
+
+header h2{
+    color:#4CAF50;
+    margin-bottom:15px;
+}
+
+nav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#4CAF50;
+}
+
+/* Main Container */
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:40px auto;
+}
+
+h1{
+    color:#4CAF50;
+    margin-bottom:25px;
+}
+
+/* Cards */
+
+.card{
+    background:#1a1f1d;
+    border-radius:10px;
+    padding:25px;
+    margin-top:25px;
+    box-shadow:0 0 15px rgba(0,0,0,.5);
+}
+
+/* Metrics */
+
+.metrics{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.metric{
+    background:#1a1f1d;
+    border-radius:10px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,.4);
+}
+
+.metric h2{
+    color:#4CAF50;
+    margin-bottom:10px;
+}
+
+/* Table */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th{
+    background:#4CAF50;
+    color:white;
+    padding:12px;
+}
+
+td{
+    background:#1a1f1d;
+    color:white;
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #333;
+}
+
+/* Buttons */
+
+.button-group{
+    display:flex;
+    justify-content:space-between;
+    margin-top:25px;
+}
+
+button{
+    background:#4CAF50;
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:12px 24px;
+    font-size:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#43a047;
+    transform:scale(1.03);
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h2>Datadog Observability</h2>
+
+<nav>
+    <a href="index.html">Login</a>
+    <a href="infrastructure.html">Infrastructure</a>
+    <a href="Application.html">Application</a>
+    <a href="security.html">Security</a>
+    <a href="alerts.html">AI Watchdog</a>
+    <a href="history.html">History</a>
+</nav>
+
+</header>
+
+<div class="container">
+
+<h1>Application Performance Monitoring</h1>
+
+<div class="metrics">
+
+    <div class="metric">
+        <h2>245 ms</h2>
+        <p>Average Response Time</p>
+    </div>
+
+    <div class="metric">
+        <h2>99.9%</h2>
+        <p>Success Rate</p>
+    </div>
+
+    <div class="metric">
+        <h2>180 ms</h2>
+        <p>Slowest Trace</p>
+    </div>
+
+    <div class="metric">
+        <h2>12</h2>
+        <p>Active Requests</p>
+    </div>
+
+</div>
+
+<div class="card">
+
+<h2 style="color:#4CAF50;">Live Application Traces</h2>
+
+<table>
+
+<thead>
+<tr>
+    <th>Trace ID</th>
+    <th>Endpoint</th>
+    <th>Service</th>
+    <th>Duration</th>
+    <th>Status</th>
+</tr>
+</thead>
+
+<tbody id="traceTable">
+    <!-- Data added by JavaScript -->
+</tbody>
+
+</table>
+
+<div class="button-group">
+
+<button id="refreshBtn">
+Refresh
+</button>
+
+<div>
+<button onclick="location.href='infrastructure.html'">
+← Previous
+</button>
+
+<button onclick="location.href='security.html'">
+Next →
+</button>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="js/app_traces.js"></script>
+
+</body>
+</html>

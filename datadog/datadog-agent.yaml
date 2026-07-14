@@ -1,0 +1,45 @@
+# Datadog Agent Configuration
+# Epic 3: Infrastructure Metrics Setup
+
+api_key: "YOUR_DATADOG_API_KEY_HERE"
+
+# Enable System Metrics Collection
+collectors:
+  - cpu
+  - memory
+  - disk
+  - network
+  - load
+
+# Logs Configuration
+logs_enabled: true
+logs_config:
+  container_collect_all: true
+
+# APM Configuration
+apm_config:
+  enabled: true
+  receiver_port: 8126
+
+# Environment Tags
+tags:
+  - env:production
+  - team:infrastructure
+  - project:datadog-observability
+
+# Integrations
+integrations:
+  docker:
+    init_config:
+    instances:
+      - url: "unix:///var/run/docker.sock"
+  
+  kubernetes_state:
+    init_config:
+    instances:
+      - kube_config_path: "/etc/kubernetes/admin.conf"
+
+# Process Monitoring
+process_config:
+  enabled: true
+  strip_proc_arguments: true
